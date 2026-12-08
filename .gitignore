@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+data/
+.env
+# Personal-reference research notes and third-party extracts: keep local, do not publish
+research/

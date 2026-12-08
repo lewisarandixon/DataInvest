@@ -1,0 +1,165 @@
+{
+  "_about": "Tunable settings for the MSTR vs Bitcoin module. No numbers are hard-coded in the maths; they come from here.",
+  "mnav_scenarios": [
+    1.2,
+    1.0,
+    0.9,
+    0.8,
+    0.6
+  ],
+  "grid": {
+    "_about": "Default BTC range for the sensitivity grid, relative to spot, rounded to `step`.",
+    "below_pct": 50,
+    "above_pct": 100,
+    "step": 5000,
+    "max_rows": 80
+  },
+  "ladder": {
+    "default_mnav": 1.0,
+    "whole_shares": true,
+    "default_rungs": [
+      {
+        "btc": 45000,
+        "alloc_gbp": 1000
+      },
+      {
+        "btc": 40000,
+        "alloc_gbp": 1000
+      },
+      {
+        "btc": 35000,
+        "alloc_gbp": 1000
+      }
+    ]
+  },
+  "fx_fee": 0.0015,
+  "staleness": {
+    "_about": "A live price older than these is shown as stale; inputs older than max_age_days are flagged red.",
+    "btc_live_minutes": 15,
+    "mstr_live_minutes": 20,
+    "gbpusd_live_minutes": 30,
+    "mixed_timestamp_hours": 2,
+    "max_age_days": {
+      "btc_held": 10,
+      "diluted_shares": 35,
+      "debt": 100,
+      "preferred": 35,
+      "usd_reserve": 35,
+      "usd_cash": 35,
+      "annual_interest": 120,
+      "annual_pref_dividends": 120
+    }
+  },
+  "price_cache_seconds": 60,
+  "history": {
+    "_about": "Daily mNAV history. Starts at the first SEC BTC-holdings figure. Shares before Aug 2024 are restated for the 10-for-1 split. gap_days above estimated_gap_days is shaded as estimated.",
+    "start": "2022-12-31",
+    "no_preferred_before": "2024-12-31",
+    "split": {
+      "filed_before": "2024-08-08",
+      "ratio": 10
+    },
+    "estimated_gap_days": 10,
+    "facts_max_age_days": 7,
+    "beta_start": "2020-08-11",
+    "beta_windows_days": [
+      30,
+      90,
+      180
+    ],
+    "beta_min_obs": {
+      "30": 15,
+      "90": 45,
+      "180": 90
+    },
+    "stat_windows_days": [
+      30,
+      90,
+      365
+    ]
+  },
+  "signals": {
+    "_about": "Phase 3 trend layer. Windows are in trading days (MSTR closes). A change within ±flat over the main window counts as flat. mNAV bands and regimes are labels for describing the state, not signals. regime_max_leverage: days when BTC reserve ÷ net reserve was above this (net reserve tiny, equity mNAV unstable) are left out of the regime mNAV ranges.",
+    "windows": [
+      5,
+      20,
+      60
+    ],
+    "main_window": 20,
+    "flat": {
+      "mnav_pct": 3.0,
+      "price_pct": 3.0,
+      "beta_abs": 0.05,
+      "corr_abs": 0.03,
+      "z_abs": 0.25,
+      "sats_pct": 0.5
+    },
+    "zscore_window_days": 365,
+    "divergence": {
+      "window": 20,
+      "btc_move_pct": 5.0,
+      "mnav_move_pct": 5.0
+    },
+    "mnav_bands": [
+      {
+        "max": 1.0,
+        "label": "discount"
+      },
+      {
+        "max": 1.25,
+        "label": "low premium"
+      },
+      {
+        "max": 1.75,
+        "label": "normal premium"
+      },
+      {
+        "max": 2.25,
+        "label": "high premium"
+      },
+      {
+        "max": null,
+        "label": "extreme premium"
+      }
+    ],
+    "btc_trend_ma_days": 350,
+    "regime_quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "regime_min_days": 60,
+    "backtest_horizons_days": [
+      30,
+      90,
+      180
+    ],
+    "backtest_min_samples": 20,
+    "dilution_weeks": [
+      4,
+      13,
+      26
+    ],
+    "beta_drift_days": 180,
+    "regime_max_leverage": 2.5
+  },
+  "sec": {
+    "_about": "SEC EDGAR asks automated tools to identify themselves. The quarterly XBRL API works without a contact; the filing archive (weekly 8-Ks) needs one, set on the Data page (sec_user_agent) or env SEC_USER_AGENT.",
+    "cik": "0001050446",
+    "default_user_agent": "CycleScope personal research tool"
+  },
+  "health": {
+    "_doc": "Data health panel (Phase 4). Ages in days. A daily series older than its limit is flagged red.",
+    "series_max_age_days": {
+      "btc.price": 2,
+      "mstr.price": 4,
+      "mstr.mnav.equity": 4,
+      "btc.realized_price": 4,
+      "btc.balanced_price": 4,
+      "btc.cvdd": 4,
+      "gbpusd.price": 4
+    },
+    "failure_log_days": 14,
+    "failure_log_limit": 25
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "_about": "Strategy (MSTR) balance-sheet inputs. The live copy is data/mstr_inputs.json (created from this file on first use). Each input has the fetched value with its source and as_of date, plus an optional manual override that wins when set. Amounts are in USD (not millions); btc_held in BTC; diluted_shares in shares. Edit overrides from the MSTR page, or: python -m app.mstr.cli set <key> <value> --source \"...\" --as-of YYYY-MM-DD",
+  "inputs": {
+    "btc_held": {
+      "label": "BTC held",
+      "value": 847666,
+      "source": "SEC 10-Q XBRL us-gaap:CryptoAssetNumberOfUnits",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "Strategy files a holdings 8-K most Mondays; the quarterly figure lags. Override with the latest 8-K or strategy.com figure."
+    },
+    "diluted_shares": {
+      "label": "Diluted shares (basic + options + RSUs)",
+      "value": null,
+      "source": null,
+      "as_of": null,
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "Not published in SEC XBRL data. Enter from strategy.com/shares: basic shares outstanding + options + RSUs. Exclude convertible-note conversion shares (the notes are already in debt)."
+    },
+    "debt": {
+      "label": "Debt (notional)",
+      "value": 6715414000,
+      "source": "SEC 10-Q XBRL us-gaap:LongTermDebt (carrying amount)",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "XBRL gives the carrying amount; strategy.com uses principal (notional). The two are usually within ~1%."
+    },
+    "preferred": {
+      "label": "Preferred notional",
+      "value": 14109839000,
+      "source": "SEC 10-Q XBRL us-gaap:TemporaryEquityLiquidationPreference",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "Liquidation preference of all preferred series at quarter end. Strategy issues and repurchases preferred most weeks; override with the strategy.com/credit total."
+    },
+    "usd_reserve": {
+      "label": "USD reserve",
+      "value": 0,
+      "source": "Included in usd_cash (SEC cash figure already contains the reserve)",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "If you enter the reserve here, set usd_cash to cash EXCLUDING the reserve, or it is counted twice."
+    },
+    "usd_cash": {
+      "label": "USD cash",
+      "value": 2501456000,
+      "source": "SEC 10-Q XBRL us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "Total cash and equivalents, which includes the USD reserve."
+    },
+    "annual_interest": {
+      "label": "Annual interest (USD)",
+      "value": 61520000,
+      "source": "SEC 10-Q XBRL us-gaap:InterestExpenseNonoperating, Q3 2026 × 4",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "Used only for the funding runway. Latest quarter's interest expense × 4 (includes non-cash amortisation of issuance costs, so slightly overstates cash interest)."
+    },
+    "annual_pref_dividends": {
+      "label": "Annual preferred dividends (USD)",
+      "value": 1678224000,
+      "source": "SEC 10-Q XBRL us-gaap:PreferredStockDividendsIncomeStatementImpact, Q3 2026 × 4",
+      "as_of": "2026-09-30",
+      "override": null,
+      "override_source": null,
+      "override_as_of": null,
+      "note": "Used only for the funding runway. Latest quarter's preferred dividends × 4. Strategy issues preferred most weeks and STRC's rate resets monthly, so override with the current annual run-rate from strategy.com/credit if you have it."
+    }
+  }
+}

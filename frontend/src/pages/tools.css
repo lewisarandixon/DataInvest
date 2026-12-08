@@ -1,0 +1,59 @@
+/* Shared styles for the Exit Strategy, MPT and Portfolio tool pages. */
+.tool-field { display: flex; flex-direction: column; gap: 3px; max-width: 220px; }
+.tool-help { font-size: 10.5px; color: #6f7177; line-height: 1.35; padding-left: 2px; }
+.tool-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 6px 10px 12px; }
+.tool-stat { background: #0d0e10; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; }
+.tool-stat-label { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.tool-stat-value { font-size: 18px; font-weight: 600; margin-top: 3px; }
+.tool-stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.tool-section { font-size: 12.5px; font-weight: 600; color: var(--text); margin: 14px 10px 6px; }
+.tool-note { font-size: 12px; color: var(--muted); margin: 4px 10px 10px; line-height: 1.5; }
+.tool-warn { font-size: 12.5px; color: var(--orange, #f5a524); margin: 8px 10px; }
+.tool-table { margin: 4px 0 12px; }
+.tool-table td, .tool-table th { padding-left: 10px; white-space: nowrap; }
+.tool-table td.num, .tool-table th.num { text-align: right; }
+.tool-table tr.current td { background: #11161f; }
+.tool-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch; }
+.tool-row > .tool-grow { flex: 1 1 420px; min-width: 0; }
+.tool-row > .tool-side { flex: 0 0 280px; }
+.tool-caps { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 10px 10px; }
+.tool-caps .select { width: 74px; min-width: 0; }
+.tool-input { background: var(--panel); color: var(--text); border: 1px solid var(--border-2); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; height: 28px; outline: none; }
+.tool-input:focus { border-color: var(--blue); }
+.risk-chip { display: inline-block; min-width: 46px; text-align: center; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 12px; color: #000; }
+.tool-btn-sm { background: transparent; color: var(--muted); border: 1px solid var(--border-2); border-radius: 5px; padding: 3px 9px; cursor: pointer; font-size: 12px; }
+.tool-btn-sm:hover { color: var(--red); border-color: var(--red); }
+
+/* Tooltips (components/Tip.tsx) */
+.tip { position: relative; display: inline; cursor: help; outline: none; }
+.tip-i { font-size: 0.85em; color: var(--muted); margin-left: 3px; opacity: 0.7; }
+.tip:hover .tip-i, .tip:focus .tip-i { color: var(--blue); opacity: 1; }
+.tip-pop { display: none; position: absolute; z-index: 50; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 340px; background: #16181c; border: 1px solid var(--border-2); border-radius: 7px;
+  padding: 8px 10px; box-shadow: 0 6px 22px rgba(0,0,0,0.6); font-size: 12px; font-weight: 400; line-height: 1.45;
+  color: var(--text); text-transform: none; letter-spacing: normal; white-space: normal; text-align: left; }
+.tip-left .tip-pop { left: 0; transform: none; }
+.tip-right .tip-pop { left: auto; right: 0; transform: none; }
+.tip:hover .tip-pop, .tip:focus .tip-pop, .tip:focus-within .tip-pop { display: block; }
+.tip-text { display: block; }
+.tip-formula { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-2); color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+
+/* MSTR dashboard (Phase 4) */
+.mstr-nav { position: sticky; top: 52px; z-index: 20; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 10px; margin: 6px 0 4px;
+  background: rgba(0,0,0,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+.mstr-nav a { color: var(--muted); text-decoration: none; font-size: 12.5px; padding: 3px 9px; border-radius: 5px; }
+.mstr-nav a:hover { color: var(--text); background: var(--panel-2); }
+.mstr-nav .badge { display: inline-block; margin-left: 5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #000; }
+.badge.red { background: var(--red); } .badge.amber { background: var(--amber); } .badge.green { background: var(--green); }
+.mstr-sec { scroll-margin-top: 100px; }
+.tool-stat.hero .tool-stat-value { font-size: 22px; }
+.tool-stat-sub .up, .tool-stat-sub .down { font-weight: 600; }
+.health-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 10px 10px; font-size: 12.5px; }
+.health-strip a { color: var(--blue); }
+.flag { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; margin: 4px 10px; line-height: 1.45; }
+.flag .dot { flex: 0 0 9px; height: 9px; border-radius: 50%; transform: translateY(1px); }
+.flag.red .dot { background: var(--red); } .flag.amber .dot { background: var(--amber); }
+.flag.red { color: #ffb3b7; }
+.st-ok { color: var(--green); } .st-stale, .st-missing { color: var(--red); font-weight: 600; } .st-off { color: var(--muted); }
+details.defs summary { cursor: pointer; color: var(--muted); font-size: 12px; margin: 0 10px 6px; }
+details.defs[open] summary { color: var(--text); }
